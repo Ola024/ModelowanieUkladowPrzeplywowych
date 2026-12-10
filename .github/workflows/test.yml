@@ -4,13 +4,12 @@ jobs:
   main:
     runs-on: ubuntu-latest
     steps:
-      - run: python -c "print('hello!')"
       - uses: actions/checkout@v7
       - uses: quarto-dev/quarto-actions/setup@v2
       - run: pip install nbformat ipykernel nbclient
       - run: quarto install tinytex
-      - run: quarto render not.ipynb --execute --to pdf
+      - run: quarto render projektPrzeplyw.ipynb --execute --to pdf
       - uses: actions/upload-artifact@v7
         with:
-          path: not.pdf
+          path: projektPrzeplyw.pdf
           archive: false
